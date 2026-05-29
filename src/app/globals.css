@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand palette */
+  --studio: #fdfaf6;
+  --ivory: #f3ede4;
+  --linen: #e8ddd0;
+  --mocha: #b5a090;
+  --ink: #2c1f14;
+  --eucalyptus: #8ba89e;
+  /* High-contrast hero (reference design) */
+  --lime: #d9f15d;
+  --hero-black: #000000;
+  --soft-black: #141414;
+
+  /* Semantic tokens */
+  --background: var(--studio);
+  --foreground: var(--ink);
 }
 
 @theme inline {
+  /* Brand colors → bg-studio, text-ink, border-linen, etc. */
+  --color-studio: var(--studio);
+  --color-ivory: var(--ivory);
+  --color-linen: var(--linen);
+  --color-mocha: var(--mocha);
+  --color-ink: var(--ink);
+  --color-eucalyptus: var(--eucalyptus);
+  --color-lime: var(--lime);
+  --color-hero-black: var(--hero-black);
+  --color-soft-black: var(--soft-black);
+
+  /* Semantic aliases */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Manrope = default UI (Regular 400 is the base face) */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /* Clash Display = display / headlines */
+  --font-display: var(--font-clash-display), var(--font-manrope), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes footer-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.footer-marquee-track {
+  animation: footer-marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-marquee-track {
+    animation: none;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hide scrollbars; scrolling still works (Lenis + native overflow). */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
